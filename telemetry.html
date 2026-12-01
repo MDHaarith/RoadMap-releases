@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Roadmap · Statistics</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fff; --paper: #f6f6f7; --line: #e5e5e8; --line-strong: #d2d2d7; --ink: #18181b; --muted: #595961; --accent: #1a66c9; --accent-soft: #eef4fc; --danger: #c0362c;
+      --display: "Fraunces", Georgia, serif; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Cantarell, Ubuntu, "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+    main { max-width: 640px; margin: 0 auto; padding: 64px 20px; }
+    a { color: var(--accent); }
+    h1 { font: 700 32px/1.15 var(--display); margin: 0 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    form { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin-top: 24px; }
+    label { font-weight: 600; font-size: 13px; }
+    input { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; background: #fff; }
+    input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+    .row > div { flex: 1 1 200px; display: grid; gap: 6px; }
+    button { height: 40px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: 600 14px var(--font); cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    #status { min-height: 1.5em; margin: 0; }
+    #status.err { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+    td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">← Roadmap</a>
+  <h1 style="margin-top:24px">Statistics</h1>
+  <p>Anonymous usage counts and crash reports sent by the Roadmap app. Only the owner's key can download them.</p>
+  <form id="f">
+    <div class="row">
+      <div><label for="key">Download key</label><input id="key" type="password" autocomplete="current-password" required></div>
+      <div style="flex:0 1 170px"><label for="since">Since (optional)</label><input id="since" type="date"></div>
+    </div>
+    <div class="row"><button id="go">Download JSON</button></div>
+    <p id="status" role="status"></p>
+  </form>
+  <table id="summary" hidden><thead><tr><th>Event</th><th>Count</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+  // The receiver lives on Cloudflare (telemetry-worker/ in the app's repository).
+  const RECEIVER = 'https://roadmap-telemetry.mohamedhaarith239.workers.dev';
+  const f = document.getElementById('f'), status = document.getElementById('status'), go = document.getElementById('go');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    go.disabled = true; status.className = ''; status.textContent = 'Downloading…';
+    try {
+      const since = document.getElementById('since').value;
+      const r = await fetch(`${RECEIVER}/export${since ? `?since=${since}` : ''}`, { headers: { Authorization: `Bearer ${document.getElementById('key').value}` } });
+      if (r.status === 401) throw new Error('That key is not right.');
+      if (!r.ok) throw new Error(`The receiver answered ${r.status}.`);
+      const data = await r.json();
+      const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `roadmap-telemetry-${new Date().toISOString().slice(0, 10)}.json` });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      const installs = new Set(data.events.map(x => x.install)).size, counts = {};
+      for (const x of data.events) counts[x.event] = (counts[x.event] || 0) + 1;
+      document.querySelector('#summary tbody').replaceChildren(...[['Installs', installs], ...Object.entries(counts).sort((a, b) => b[1] - a[1])].map(([k, v]) => {
+        const tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td>'; tr.cells[0].textContent = k; tr.cells[1].textContent = v.toLocaleString(); return tr;
+      }));
+      document.getElementById('summary').hidden = false;
+      status.textContent = `Downloaded ${data.count.toLocaleString()} events.`;
+    } catch (err) { status.className = 'err'; status.textContent = err.message || 'Could not reach the receiver.'; }
+    finally { go.disabled = false; }
+  });
+</script>
+</body>
+</html>
