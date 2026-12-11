@@ -162,18 +162,6 @@
     @media (max-width: 860px) { .chunks { grid-template-columns: 1fr; } }
     @media (min-width: 861px) and (max-width: 1100px) { .chunks { grid-template-columns: 1fr 1fr; } }
 
-    /* The 2.0 film: plays only when asked, with sound. */
-    .film { border-bottom: 1px solid var(--line); }
-    .film-player { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 1px 2px #14141e0f, 0 24px 60px #14141e1a; background: var(--paper); }
-
-    /* New in 2.0: two tutor replies side by side, and a two-wide row of chunks. */
-    .new { border-top: 1px solid var(--line); }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .pair figure { margin: 0; }
-    .pair figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
-    .chunks.two { grid-template-columns: 1fr 1fr; margin-top: 48px; }
-    @media (max-width: 860px) { .chunks.two { grid-template-columns: 1fr; } }
-
     /* The visitor's OS card is marked. */
     .dl .card.mine { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .dl .card .yours { display: none; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
@@ -192,10 +180,8 @@
     <div class="wrap">
       <a class="brand" href="#"><img src="img/logo.svg" alt="">Roadmap</a>
       <nav>
-        <a href="#film">Film</a>
         <a href="#why">Why</a>
         <a href="#features">Features</a>
-        <a href="#new">New in 2.0</a>
         <a href="#download">Download</a>
         <a class="btn btn-primary" href="#download">Get Roadmap</a>
       </nav>
@@ -211,7 +197,7 @@
             <p class="lede">Tell Roadmap what you want to learn. It checks what you already know, then builds a step-by-step course around a real project, with lessons, practice and a tutor that knows where you are.</p>
             <div class="ctas">
               <a class="btn btn-primary" id="dl-main" href="#download">Download for free</a>
-              <a class="btn btn-ghost" href="#film">Watch the 2.0 film</a>
+              <a class="btn btn-ghost" href="#features">See what it does</a>
             </div>
             <p class="note" id="dl-note">Free. Runs on your ChatGPT or Claude plan, free OpenCode models, Ollama, or an API key. Windows and Linux.</p>
           </div>
@@ -234,15 +220,6 @@
           </div>
         </div>
         <div class="stage"><img class="shot" src="img/03-course-overview.webp" alt="A Roadmap course: stages and lessons for Business: Idea to Growth" width="1600" height="900"></div>
-      </div>
-    </section>
-
-    <section class="film" id="film">
-      <div class="wrap">
-        <p class="kick">Roadmap 2.0</p>
-        <h2>See what's new in 80 seconds.</h2>
-        <p class="sub">Live graphs, live circuits, a tutor that draws while it answers, code you can watch run, and a focus timer.</p>
-        <video class="film-player" src="film/roadmap-2.0.mp4" poster="film/roadmap-2.0.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="Roadmap 2.0 launch film"></video>
       </div>
     </section>
 
@@ -329,66 +306,26 @@
       </div>
     </section>
 
-    <section class="new" id="new">
-      <div class="wrap">
-        <p class="kick">New in 2.0</p>
-        <h2>Lessons you can move.</h2>
-
-        <div class="feature">
-          <div class="text">
-            <h3>Guess first, then drag</h3>
-            <p>Charts in a lesson come with sliders. Predict what will happen, lock in your guess, then drag the price and watch break-even move.</p>
-          </div>
-          <video class="shot" src="clips/graphs.mp4" poster="clips/graphs.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Predicting a chart, then dragging the sliders to move break-even"></video>
-        </div>
-
-        <div class="feature flip">
-          <div class="text">
-            <h3>Circuits that run</h3>
-            <p>Circuit lessons run live. Flip a switch or move a slider and the voltages change in front of you.</p>
-            <p>Open any circuit in the Studio to add parts and try your own changes.</p>
-          </div>
-          <video class="shot" src="clips/circuits.mp4" poster="clips/circuits.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Running a transistor circuit, flipping its input, then opening it in the Studio"></video>
-        </div>
-
-        <div class="feature">
-          <div class="text">
-            <h3>Ask, and it draws it</h3>
-            <p>Ask the tutor about your circuit or your own numbers. The answer comes with a live drawing you can change.</p>
-          </div>
-          <div class="pair">
-            <figure><video class="shot" src="clips/ask-circuit.mp4" poster="clips/ask-circuit.webp" width="624" height="1368" muted loop playsinline preload="none" aria-label="The tutor draws a voltage divider in its reply"></video><figcaption>Your circuit</figcaption></figure>
-            <figure><video class="shot" src="clips/ask-graph.mp4" poster="clips/ask-graph.webp" width="624" height="1368" muted loop playsinline preload="none" aria-label="The tutor graphs a stall's break-even with sliders"></video><figcaption>Your numbers</figcaption></figure>
-          </div>
-        </div>
-
-        <div class="chunks two">
-          <figure class="chunk"><button type="button" aria-label="Enlarge: Code you can watch"><video src="clips/player.mp4" poster="clips/player.webp" width="960" height="600" muted loop playsinline preload="none"></video></button><figcaption><b>Code you can watch</b><span>Step through an algorithm one move at a time, or press play and watch it run.</span></figcaption></figure>
-          <figure class="chunk"><button type="button" aria-label="Enlarge: Focus timer and ideas"><video src="clips/focus.mp4" poster="clips/focus.webp" width="960" height="600" muted loop playsinline preload="none"></video></button><figcaption><b>Focus timer and ideas</b><span>Start a focus session from the title bar. Ideas save as you type.</span></figcaption></figure>
-        </div>
-      </div>
-    </section>
-
     <section class="download" id="download">
       <div class="wrap">
         <p class="kick">Download</p>
-        <h2 id="dl-version">Free. Version 2.0.0.</h2>
+        <h2 id="dl-version">Free. Version 1.0.1.</h2>
         <p class="sub">Roadmap updates itself when a new version is out. The source code will be open soon.</p>
         <div class="dl">
           <div class="card" data-os="windows">
             <p class="yours">Your system</p>
             <h3>Windows</h3>
             <p class="meta">Windows 10 or 11, 64-bit</p>
-            <div class="row"><a class="btn btn-primary" data-asset="exe" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v2.0.0/Roadmap_2.0.0_x64-setup.exe">Download installer (.exe)</a></div>
+            <div class="row"><a class="btn btn-primary" data-asset="exe" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v1.0.1/Roadmap_1.0.1_x64-setup.exe">Download installer (.exe)</a></div>
           </div>
           <div class="card" data-os="linux">
             <p class="yours">Your system</p>
             <h3>Linux</h3>
             <p class="meta">x86_64</p>
             <div class="row">
-              <a class="btn btn-primary" data-asset="AppImage" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v2.0.0/Roadmap_2.0.0_amd64.AppImage">AppImage</a>
-              <a class="btn btn-ghost" data-asset="deb" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v2.0.0/Roadmap_2.0.0_amd64.deb">.deb</a>
-              <a class="btn btn-ghost" data-asset="rpm" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v2.0.0/Roadmap-2.0.0-1.x86_64.rpm">.rpm</a>
+              <a class="btn btn-primary" data-asset="AppImage" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v1.0.1/Roadmap_1.0.1_amd64.AppImage">AppImage</a>
+              <a class="btn btn-ghost" data-asset="deb" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v1.0.1/Roadmap_1.0.1_amd64.deb">.deb</a>
+              <a class="btn btn-ghost" data-asset="rpm" href="https://github.com/MDHaarith/RoadMap-releases/releases/download/v1.0.1/Roadmap-1.0.1-1.x86_64.rpm">.rpm</a>
             </div>
           </div>
         </div>
@@ -467,7 +404,7 @@
 
     // Fade sections in as they scroll into view.
     (() => {
-      const els = document.querySelectorAll(".film .kick, .film h2, .film .sub, .film-player, .why blockquote, .why p, #features .kick, #features h2, #new .kick, #new h2, .feature .text, .feature > .shot, .pair, .chunks-head, .chunk, .grid .card, .download .kick, .download h2, .download .sub, .dl .card, .req, .warn");
+      const els = document.querySelectorAll(".why blockquote, .why p, #features .kick, #features h2, .feature .text, .feature .shot, .chunks-head, .chunk, .grid .card, .download .kick, .download h2, .download .sub, .dl .card, .req, .warn");
       document.querySelectorAll(".chunk, .grid .card, .dl .card").forEach((c, i) => c.style.setProperty("--d", (i % 3) * 0.08 + "s"));
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
